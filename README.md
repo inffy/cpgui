@@ -25,8 +25,17 @@ The repository is cloned into `~/.cache/cherry-picker/`, so your own checkouts a
 
 ## Install
 
-Needs a Fedora-based system (Fedora, Aurora, Bazzite, Kinoite, …) with `git`.
-Nothing is installed system-wide and no packages are layered.
+Needs Linux with `git` and Qt 6. It runs on Fedora-based systems (Fedora, Aurora, Bazzite,
+Kinoite, …) and on Arch-based ones (Arch, CachyOS, EndeavourOS, …).
+
+On **Arch / CachyOS**, first install Qt for Python from the repositories:
+
+```bash
+sudo pacman -S pyside6
+```
+
+On **Fedora-based** systems nothing is installed system-wide and no packages are layered:
+the install step fetches Qt for Python by itself (see below).
 
 ```bash
 curl -LO https://github.com/inffy/cpgui/releases/latest/download/cherry-picker.pyz
@@ -34,18 +43,22 @@ python3 cherry-picker.pyz --install
 ```
 
 This puts `cherry-picker` in `~/.local/bin`, adds **Cherry Picker** to the application menu
-and fetches Qt for Python (see below). The downloaded `.pyz` can be deleted afterwards.
+and, on Fedora, fetches Qt for Python (see below). The downloaded `.pyz` can be deleted afterwards.
 
 **Update:** run the same two commands again.
 **Remove:** `cherry-picker --uninstall`
 
-For private repositories, log in once with `gh auth login` (GitHub CLI), or use an SSH URL
+For private repositories, log in once with `gh auth login` (GitHub CLI: `github-cli` on Arch,
+`gh` on Fedora), or use an SSH URL
 such as `git@github.com:owner/repo.git`.
 
 ## How the native Plasma look works
 
 Only a Qt for Python (PySide6) build that matches the system Qt can load Plasma's widget style,
-colour scheme and KDE integration. So on first run the app downloads Fedora's own
+colour scheme and KDE integration. The app first uses a PySide6 installed for the system Python,
+if there is one; on Arch that is the `pyside6` package, which pacman keeps in step with Qt.
+
+Otherwise, on Fedora-based systems, on first run the app downloads Fedora's own
 `python3-pyside6` and `python3-shiboken6` RPMs as your user with `dnf download`, checks their
 signatures with `rpm -K`, and unpacks them into `~/.local/share/cherry-picker/pyside/`.
 When a system update moves Qt to a new 6.x version, a matching build is fetched automatically.

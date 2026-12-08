@@ -51,7 +51,19 @@ def _best_available(qt_minor):
     return max(versions, key=lambda v: tuple(map(int, v.split(".")))) if versions else None
 
 
+def setup_hint():
+    """How to get PySide6 on this system, for error messages."""
+    if shutil.which("dnf"):
+        return "run `cherry-picker --setup-qt`"
+    if shutil.which("pacman"):
+        return "install it with `sudo pacman -S pyside6`"
+    return "install PySide6 for the system Python (your distribution's pyside6 / python3-pyside6 package)"
+
+
 def install(log=lambda s: print(s, file=sys.stderr)):
+    if not shutil.which("dnf"):
+        raise RuntimeError("fetching PySide6 automatically needs dnf (Fedora-based systems); "
+                           f"here, {setup_hint()}")
     qt = system_qt_version()
     if not qt:
         raise RuntimeError("could not find the system Qt 6")

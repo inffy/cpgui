@@ -65,7 +65,7 @@ def install(source):
         if pyside.activate():
             print(f"Qt for Python is ready ({pyside.ROOT})")
         else:
-            print("Warning: could not set up Qt for Python yet; run `cherry-picker --setup-qt` to retry.")
+            print(f"Warning: could not set up Qt for Python (PySide6) yet; {pyside.setup_hint()}.")
 
     if str(BIN.parent) not in os.environ.get("PATH", "").split(os.pathsep):
         print(f"Note: {BIN.parent} is not on your PATH, so start it from the menu or with {BIN}")

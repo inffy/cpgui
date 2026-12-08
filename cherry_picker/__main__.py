@@ -1,6 +1,7 @@
 """Entry point for `python3 -m cherry_picker` and the single-file cherry-picker.pyz."""
 import argparse
 import os
+import subprocess
 import sys
 
 from . import __version__
@@ -64,12 +65,14 @@ def main(argv=None):
         return install.install(package_root()) if args.install else install.uninstall()
     if args.setup_qt:
         from . import pyside
-        pyside.install()
+        try:
+            pyside.install()
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            sys.exit(f"cherry-picker: {e}")
         return 0
     if not load_qt():
-        sys.exit("cherry-picker: could not load Qt for Python (PySide6).\n"
-                 "On Fedora-based systems run `cherry-picker --setup-qt`; elsewhere install PySide6 "
-                 "for the system Python (e.g. your distribution's python3-pyside6 package).")
+        from . import pyside
+        sys.exit(f"cherry-picker: could not load Qt for Python (PySide6); {pyside.setup_hint()}.")
     from .app import run
     return run(args.repo)
 
