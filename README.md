@@ -46,6 +46,7 @@ This puts `cherry-picker` in `~/.local/bin`, adds **Cherry Picker** to the appli
 and, on Fedora, fetches Qt for Python (see below). The downloaded `.pyz` can be deleted afterwards.
 
 **Update:** run the same two commands again.
+
 **Remove:** `cherry-picker --uninstall`
 
 For private repositories, log in once with `gh auth login` (GitHub CLI: `github-cli` on Arch,
